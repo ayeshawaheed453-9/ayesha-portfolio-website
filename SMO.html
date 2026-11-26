@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Manufacturing Optimization System</title>
+<style>
+
+:root{
+ --navy:#101d36;--navy2:#172b4d;--blue:#2864dc;--blue2:#eaf1ff;
+ --ink:#17243b;--muted:#66758d;--line:#e3e9f2;--bg:#f3f6fb;
+ --white:#fff;--green:#16845f;--amber:#b87917;--red:#c74750;
+ --shadow:0 12px 32px rgba(18,38,70,.075);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:14px;letter-spacing:.005em}
+button,input,select{font:inherit}button{cursor:pointer}
+.shell{display:flex;min-height:100vh}
+.sidebar{width:264px;background:linear-gradient(165deg,#142644 0%,#0c172c 75%);color:#dce6f7;padding:24px 16px;position:fixed;inset:0 auto 0 0;z-index:10;display:flex;flex-direction:column;box-shadow:8px 0 28px rgba(10,24,48,.08)}
+.brand{display:flex;align-items:center;gap:12px;padding:5px 8px 25px;border-bottom:1px solid #ffffff19}
+.brand-mark{width:43px;height:43px;border-radius:13px;background:linear-gradient(145deg,#6aa2ff,#2359c8);display:grid;place-items:center;color:white;font-size:22px;font-weight:850;box-shadow:0 7px 18px #1c56bc55}
+.brand strong{display:block;font-size:14px;letter-spacing:.7px;font-weight:850}.brand small{display:block;color:#9db0d0;font-size:9px;margin-top:5px;letter-spacing:1.65px;font-weight:700}
+.nav-label{font-size:9px;color:#8498b9;font-weight:800;letter-spacing:1.65px;padding:24px 10px 10px}
+.nav{display:grid;gap:5px}
+.nav button{border:1px solid transparent;background:transparent;color:#b9c8df;text-align:left;padding:11px 12px;border-radius:9px;font-size:11px;font-weight:650;display:flex;align-items:center;gap:12px;transition:all .18s}
+.nav button:hover{background:#ffffff0d;color:#fff;border-color:#ffffff10}
+.nav button.active{background:linear-gradient(100deg,#2b63ce,#214fa8);color:#fff;box-shadow:0 7px 18px #07142c55;border-color:#6a99f533}
+.nav .ico{width:19px;text-align:center;font-size:15px;color:#a9c5ff}
+.nav button.active .ico{color:#fff}
+.side-foot{margin-top:auto;border-top:1px solid #ffffff19;padding:17px 8px 0;color:#91a4c2;font-size:9px;line-height:1.8;letter-spacing:.25px}
+.main{margin-left:264px;width:calc(100% - 264px);min-width:0}
+.topbar{height:72px;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:5}
+.crumb{font-size:11px;color:var(--muted);letter-spacing:.2px}.crumb b{color:var(--ink);font-weight:750}
+.top-right{display:flex;align-items:center;gap:14px}
+.sample-pill{background:#fff8e9;color:#936316;border:1px solid #f1dfb9;padding:7px 11px;border-radius:30px;font-size:9px;font-weight:850;letter-spacing:.7px}
+.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(145deg,#e9f0ff,#dbe6fb);color:#2858b5;display:grid;place-items:center;font-weight:850;font-size:10px;border:1px solid #d8e4fa}
+.content{padding:30px 34px 52px;max-width:1540px;margin:auto}
+.page{display:none}.page.active{display:block}
+.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:24px}
+.eyebrow{font-size:9px;color:var(--blue);font-weight:850;letter-spacing:1.8px;text-transform:uppercase;margin-bottom:9px}
+.page-head h1{font-size:27px;letter-spacing:-.9px;margin:0 0 8px;font-weight:800;color:#14223a}
+.page-head p{font-size:11px;color:var(--muted);margin:0;line-height:1.7;max-width:720px}
+.date-label{font-size:10px;color:#60708a;background:#fff;border:1px solid var(--line);padding:10px 13px;border-radius:9px;white-space:nowrap;box-shadow:0 2px 8px #182f5010}
+.hero{background:linear-gradient(112deg,#142644 0%,#1b3c70 62%,#2c62b3 100%);border:1px solid #345b91;border-radius:16px;color:white;padding:27px 29px;display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:20px;box-shadow:0 14px 28px rgba(20,45,86,.14);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff14;border-radius:50%;right:12%;top:-175px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff05}
+.hero h2{font-size:21px;letter-spacing:-.4px;margin:0 0 9px;font-weight:800;position:relative;z-index:1}
+.hero p{color:#d4e0f3;font-size:11px;line-height:1.75;margin:0;max-width:680px;position:relative;z-index:1}
+.hero-tag{border:1px solid #ffffff45;background:#ffffff12;padding:11px 14px;border-radius:9px;font-size:9px;font-weight:800;letter-spacing:.8px;white-space:nowrap;position:relative;z-index:1}
+.grid{display:grid;gap:16px}
+.kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:17px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:19px;box-shadow:var(--shadow);min-width:0}
+.kpi-top{display:flex;align-items:center;justify-content:space-between;color:#65738a;font-size:10px;font-weight:700}
+.kpi-icon{width:33px;height:33px;border-radius:10px;background:linear-gradient(145deg,#eef4ff,#e4edff);color:#2864dc;display:grid;place-items:center;font-size:16px}
+.kpi-value{font-size:27px;font-weight:820;letter-spacing:-1px;margin:14px 0 5px;color:#14223a}
+.kpi-foot{font-size:9px;color:#8290a5}.positive{color:var(--green);font-weight:800}
+.two-col{grid-template-columns:1.35fr 1fr}.three-col{grid-template-columns:repeat(3,minmax(0,1fr))}
+.section-title{font-size:12px;font-weight:800;margin:0 0 6px;color:#1b2a43;letter-spacing:.05px}
+.section-sub{font-size:9px;color:#8490a3;margin:0 0 17px;line-height:1.55}
+.chart-wrap{height:220px;position:relative}.chart-wrap canvas{width:100%;height:100%}
+.legend{display:flex;gap:15px;flex-wrap:wrap;font-size:9px;color:#78869a;margin-top:9px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}
+.activity{display:grid;gap:15px}.activity-row{display:flex;gap:11px;align-items:flex-start}
+.activity-icon{width:30px;height:30px;border-radius:9px;background:#edf3ff;color:#3267cb;display:grid;place-items:center;font-size:12px;font-weight:800;flex:none;border:1px solid #e2ebff}
+.activity-row b{display:block;font-size:10px;margin:2px 0 5px;color:#24334c}.activity-row small{color:#7b879a;font-size:9px;line-height:1.6}
+.panel-grid{grid-template-columns:1fr 1fr}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.field label{display:block;font-size:9px;color:#53627a;font-weight:800;margin-bottom:7px;letter-spacing:.15px}
+.field input,.field select{width:100%;border:1px solid #dce3ed;border-radius:8px;padding:10px 11px;font-size:11px;color:#1d2b43;background:#fbfcfe;outline:none;transition:.15s}
+.field input:focus,.field select:focus{border-color:#6d94e5;background:white;box-shadow:0 0 0 3px #2864dc13}
+.field.full{grid-column:1/-1}.hint{font-size:9px;color:#8490a3;margin-top:5px}
+.btn{border:1px solid #2864dc;border-radius:8px;padding:10px 15px;background:linear-gradient(135deg,#3475e7,#2358c3);color:white;font-weight:800;font-size:10px;box-shadow:0 5px 12px #2864dc25;transition:.16s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 16px #2864dc30}
+.btn.secondary{background:#eef4ff;color:#2858b3;box-shadow:none;border:1px solid #dce6fb}.btn.ghost{background:#fff;color:#59677e;border:1px solid var(--line);box-shadow:none}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+.result-box{background:linear-gradient(135deg,#f6f9ff,#f2f6ff);border:1px solid #dce7ff;border-radius:11px;padding:15px;margin-top:17px}
+.result-box h3{font-size:11px;margin:0 0 13px;color:#20324f}
+.result-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.result-item span{display:block;color:#78869b;font-size:9px;margin-bottom:5px}.result-item b{font-size:16px;color:#1a2d4b;font-weight:800}
+.status{display:inline-flex;align-items:center;padding:5px 8px;border-radius:20px;font-size:8px;font-weight:850;letter-spacing:.3px}
+.status.good{background:#e6f6ef;color:#147653}.status.warn{background:#fff4df;color:#936316}.status.bad{background:#ffeded;color:#b83c45}
+.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:9px}
+th{text-align:left;color:#75839a;font-weight:800;background:#f6f8fc;padding:12px 10px;white-space:nowrap;letter-spacing:.2px}
+td{padding:12px 10px;border-top:1px solid #edf0f5;color:#526078}td strong{color:#1b2a43}
+.bar-row{display:grid;grid-template-columns:105px 1fr 45px;align-items:center;gap:10px;margin:14px 0;font-size:9px;color:#657187}
+.bar{height:8px;border-radius:20px;background:#edf0f5;overflow:hidden}.bar span{height:100%;display:block;background:linear-gradient(90deg,#76a2f2,#2864dc);border-radius:20px}
+.callout{border-left:3px solid #3974df;padding:12px 14px;background:#f4f7fd;border-radius:0 9px 9px 0;color:#586780;font-size:9px;line-height:1.75;margin-top:15px}
+.muted-note{font-size:9px;color:#75839a;line-height:1.7}
+.metric-line{display:flex;justify-content:space-between;font-size:9px;margin:14px 0 7px;color:#64728a}
+.progress{height:8px;border-radius:20px;background:#edf0f5;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,#77a3f4,#2864dc);border-radius:20px}
+.lp-constraints{display:grid;gap:10px;margin-top:15px}.constraint{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-items:center}
+.constraint input{min-width:0;width:100%;padding:9px;border:1px solid #dce2ec;border-radius:7px;font-size:10px;background:#fbfcfe}
+.constraint span{font-size:9px;color:#718098}
+.footer-note{margin-top:27px;color:#99a3b2;font-size:8px;text-align:center;letter-spacing:.8px}
+.mobile-menu{display:none}
+@media(max-width:1050px){.kpis{grid-template-columns:repeat(2,1fr)}.two-col,.panel-grid{grid-template-columns:1fr}.content{padding:23px}.sidebar{width:230px}.main{margin-left:230px;width:calc(100% - 230px)}}
+@media(max-width:700px){.sidebar{transform:translateX(-100%);transition:.25s;width:264px}.sidebar.open{transform:translateX(0)}.main{margin-left:0;width:100%}.topbar{padding:0 15px;height:62px}.mobile-menu{display:block;border:0;background:#eef3fc;color:#234e9e;padding:8px 10px;border-radius:7px;margin-right:10px}.top-left{display:flex;align-items:center}.content{padding:19px 14px 35px}.page-head{display:block}.date-label{display:inline-block;margin-top:12px}.hero{padding:21px;display:block}.hero-tag{display:inline-block;margin-top:15px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:14px}.kpi-value{font-size:22px}.three-col{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.result-grid{grid-template-columns:repeat(2,1fr)}.top-right .sample-pill{display:none}.page-head h1{font-size:23px}}
+@media print{.sidebar,.topbar,.actions,.footer-note{display:none!important}.main{margin:0;width:100%}.content{padding:0}.page{display:none!important}#reports{display:block!important}.card{box-shadow:none;break-inside:avoid}}
+
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="brand-mark">M</div><div><strong>MANUFACTURE<span style="color:#75a6ff">IQ</span></strong><small>OPTIMIZATION SUITE</small></div></div>
+ <div class="nav-label">WORKSPACE</div>
+ <nav class="nav" id="nav">
+  <button class="active" data-page="overview"><span class="ico">▦</span>Overview Dashboard</button>
+  <button data-page="production"><span class="ico">⚙</span>Production Planning</button>
+  <button data-page="cost"><span class="ico">◇</span>Cost Optimization</button>
+  <button data-page="materials"><span class="ico">▤</span>Raw Material Allocation</button>
+  <button data-page="machines"><span class="ico">◷</span>Machine Utilization</button>
+  <button data-page="efficiency"><span class="ico">↗</span>Production Efficiency</button>
+  <button data-page="simulator"><span class="ico">∑</span>LP Optimization Simulator</button>
+  <button data-page="reports"><span class="ico">▥</span>Analytics & Reports</button>
+  <div class="nav-label">INFORMATION</div>
+  <button data-page="about"><span class="ico">ⓘ</span>About the System</button>
+ </nav>
+ <div class="side-foot">MANUFACTUREIQ · DEMO ENVIRONMENT<br>Decision support for smarter operations</div>
+</aside>
+<main class="main">
+ <header class="topbar"><div class="top-left"><button class="mobile-menu" id="mobileMenu">☰</button><div class="crumb">Workspace / <b id="crumb">Overview Dashboard</b></div></div><div class="top-right"><span class="sample-pill">● DEMONSTRATION DATA</span><div class="avatar">MI</div></div></header>
+ <div class="content">
+  <section class="page active" id="overview">
+   <div class="page-head"><div><div class="eyebrow">INDUSTRIAL INTELLIGENCE PLATFORM</div><h1>Manufacturing Overview</h1><p>A consolidated view of production, resources, equipment performance, and operational cost.</p></div><div class="date-label">◷ Demo reporting period · Current scenario</div></div>
+   <div class="hero"><div><h2>Optimize operations. Make every resource count.</h2><p>Explore production plans, test resource constraints, and evaluate mathematical optimization scenarios in one integrated decision-support workspace.</p></div><div class="hero-tag">OPERATIONS RESEARCH · LINEAR PROGRAMMING</div></div>
+   <div class="grid kpis">
+    <div class="card"><div class="kpi-top">Planned Production <span class="kpi-icon">▦</span></div><div class="kpi-value" id="kpiProduction">1,200</div><div class="kpi-foot">Units · sample scenario</div></div>
+    <div class="card"><div class="kpi-top">Manufacturing Cost <span class="kpi-icon">◇</span></div><div class="kpi-value" id="kpiCost">$18,450</div><div class="kpi-foot">Estimated demo cost</div></div>
+    <div class="card"><div class="kpi-top">Machine Utilization <span class="kpi-icon">◷</span></div><div class="kpi-value" id="kpiMachine">82%</div><div class="kpi-foot"><span class="positive">Within target range</span> · demo</div></div>
+    <div class="card"><div class="kpi-top">Production Efficiency <span class="kpi-icon">↗</span></div><div class="kpi-value" id="kpiEfficiency">94%</div><div class="kpi-foot">Actual / planned output</div></div>
+   </div>
+   <div class="grid two-col">
+    <div class="card"><h3 class="section-title">Production output trend</h3><p class="section-sub">Illustrative weekly output · units</p><div class="chart-wrap"><canvas id="productionChart"></canvas></div><div class="legend"><span><i class="dot" style="background:#2864dc"></i>Actual output</span><span><i class="dot" style="background:#a9c2f5"></i>Planned output</span></div></div>
+    <div class="card"><h3 class="section-title">Manufacturing cost composition</h3><p class="section-sub">Illustrative share of total operating cost</p><div class="chart-wrap"><canvas id="costChart"></canvas></div><div class="legend"><span><i class="dot" style="background:#2864dc"></i>Materials</span><span><i class="dot" style="background:#6f95e8"></i>Labor</span><span><i class="dot" style="background:#a9bce8"></i>Machine</span><span><i class="dot" style="background:#d5def1"></i>Overhead</span></div></div>
+   </div>
+   <div class="grid two-col" style="margin-top:16px">
+    <div class="card"><h3 class="section-title">Resource utilization</h3><p class="section-sub">Sample allocation against available capacity</p><div class="metric-line"><span>Raw materials</span><b>76%</b></div><div class="progress"><span style="width:76%"></span></div><div class="metric-line"><span>Machine capacity</span><b>82%</b></div><div class="progress"><span style="width:82%"></span></div><div class="metric-line"><span>Labor capacity</span><b>88%</b></div><div class="progress"><span style="width:88%"></span></div></div>
+    <div class="card"><h3 class="section-title">Recent operational insights</h3><p class="section-sub">Illustrative system observations</p><div class="activity"><div class="activity-row"><div class="activity-icon">✓</div><div><b>Production plan within capacity</b><small>Current sample plan meets the displayed resource limits.</small></div></div><div class="activity-row"><div class="activity-icon">↗</div><div><b>Machine utilization opportunity</b><small>Review idle time and preventive maintenance windows.</small></div></div><div class="activity-row"><div class="activity-icon">◇</div><div><b>Material allocation review</b><small>Compare planned consumption with available inventory.</small></div></div></div></div>
+   </div>
+  </section>
+
+  <section class="page" id="production">
+   <div class="page-head"><div><div class="eyebrow">PLANNING & CAPACITY</div><h1>Production Planning</h1><p>Test product quantities against labor, machine-time, and production capacity limits.</p></div></div>
+   <div class="grid panel-grid">
+    <div class="card"><h3 class="section-title">Production plan inputs</h3><p class="section-sub">Enter planned quantities and available resources.</p><div class="form-grid">
+     <div class="field"><label>Product A quantity (units)</label><input id="prodA" type="number" min="0" value="40"></div><div class="field"><label>Product B quantity (units)</label><input id="prodB" type="number" min="0" value="20"></div>
+     <div class="field"><label>Available machine hours</label><input id="availMachine" type="number" min="0" value="100"></div><div class="field"><label>Machine hours per A / B</label><input id="machineA" type="number" min="0" step=".1" value="2"><input id="machineB" type="number" min="0" step=".1" value="1" style="margin-top:6px"></div>
+     <div class="field"><label>Available labor hours</label><input id="availLabor" type="number" min="0" value="80"></div><div class="field"><label>Labor hours per A / B</label><input id="laborA" type="number" min="0" step=".1" value="1"><input id="laborB" type="number" min="0" step=".1" value="2" style="margin-top:6px"></div>
+     <div class="field full"><label>Maximum total production capacity (units)</label><input id="maxCapacity" type="number" min="0" value="100"></div>
+    </div><div class="actions"><button class="btn" onclick="calculateProduction()">Calculate plan</button><button class="btn ghost" onclick="resetProduction()">Reset</button></div><div id="productionResult" class="result-box"><h3>Plan assessment</h3><div class="muted-note">Run the calculation to assess the current plan.</div></div></div>
+    <div class="card"><h3 class="section-title">Planning principles</h3><p class="section-sub">What the planner evaluates</p><div class="activity"><div class="activity-row"><div class="activity-icon">01</div><div><b>Demand and product mix</b><small>Choose quantities that reflect the required product mix and business priorities.</small></div></div><div class="activity-row"><div class="activity-icon">02</div><div><b>Resource constraints</b><small>Ensure machine hours, labor hours, and total capacity are not exceeded.</small></div></div><div class="activity-row"><div class="activity-icon">03</div><div><b>Capacity headroom</b><small>Identify remaining capacity that can accommodate additional production.</small></div></div></div><div class="callout">A feasible plan satisfies every modeled constraint. Feasibility alone does not prove that a plan is profitable or optimal.</div></div>
+   </div>
+  </section>
+
+  <section class="page" id="cost">
+   <div class="page-head"><div><div class="eyebrow">COST CONTROL</div><h1>Manufacturing Cost Optimization</h1><p>Estimate unit cost and understand how material, labor, machine, maintenance, and overhead expenses contribute.</p></div></div>
+   <div class="grid panel-grid">
+    <div class="card"><h3 class="section-title">Cost model inputs</h3><p class="section-sub">Enter costs in your chosen currency unit.</p><div class="form-grid">
+     <div class="field"><label>Raw material cost</label><input id="cMaterial" type="number" min="0" value="8200"></div><div class="field"><label>Labor cost</label><input id="cLabor" type="number" min="0" value="4200"></div>
+     <div class="field"><label>Machine operating cost</label><input id="cMachine" type="number" min="0" value="2600"></div><div class="field"><label>Maintenance cost</label><input id="cMaintenance" type="number" min="0" value="950"></div>
+     <div class="field"><label>Overhead cost</label><input id="cOverhead" type="number" min="0" value="2500"></div><div class="field"><label>Production quantity (units)</label><input id="cQuantity" type="number" min="1" value="1200"></div>
+    </div><div class="actions"><button class="btn" onclick="calculateCost()">Calculate costs</button><button class="btn ghost" onclick="resetCost()">Reset</button></div><div id="costResult" class="result-box"><h3>Cost analysis</h3><div class="muted-note">Enter values and calculate the cost breakdown.</div></div></div>
+    <div class="card"><h3 class="section-title">Cost structure</h3><p class="section-sub">Distribution updates from your inputs</p><div class="chart-wrap"><canvas id="costBreakdown"></canvas></div><div id="costBars"></div><div class="callout">Cost minimization should preserve product quality, safety, delivery commitments, and required production volume. Lower cost is not automatically a better operating decision.</div></div>
+   </div>
+  </section>
+
+  <section class="page" id="materials">
+   <div class="page-head"><div><div class="eyebrow">RESOURCE ALLOCATION</div><h1>Raw Material Optimization</h1><p>Calculate material requirements, remaining stock, and utilization for a proposed production mix.</p></div></div>
+   <div class="grid panel-grid">
+    <div class="card"><h3 class="section-title">Material allocation inputs</h3><p class="section-sub">One shared raw material for two product types.</p><div class="form-grid">
+     <div class="field"><label>Available material (kg)</label><input id="matAvailable" type="number" min="0" value="1000"></div><div class="field"><label>Material per Product A (kg)</label><input id="matA" type="number" min="0" step=".1" value="2"></div>
+     <div class="field"><label>Material per Product B (kg)</label><input id="matB" type="number" min="0" step=".1" value="1"></div><div class="field"><label>Planned Product A (units)</label><input id="matQtyA" type="number" min="0" value="200"></div>
+     <div class="field"><label>Planned Product B (units)</label><input id="matQtyB" type="number" min="0" value="300"></div><div class="field"><label>Waste allowance (%)</label><input id="matWaste" type="number" min="0" max="100" step=".1" value="3"></div>
+    </div><div class="actions"><button class="btn" onclick="calculateMaterials()">Calculate allocation</button><button class="btn ghost" onclick="resetMaterials()">Reset</button></div><div id="materialResult" class="result-box"><h3>Material assessment</h3><div class="muted-note">Run the calculation to view material requirements.</div></div></div>
+    <div class="card"><h3 class="section-title">Allocation overview</h3><p class="section-sub">Material requirement including waste allowance</p><div id="materialVisual"><div class="muted-note">Your allocation chart will appear here.</div></div><div class="callout">This module models one material shared by two products. Real factories may need multi-material bills of materials, supplier lead times, safety stock, and quality constraints.</div></div>
+   </div>
+  </section>
+
+  <section class="page" id="machines">
+   <div class="page-head"><div><div class="eyebrow">EQUIPMENT PERFORMANCE</div><h1>Machine Utilization</h1><p>Measure productive operating time against the time available in the selected period.</p></div></div>
+   <div class="grid panel-grid">
+    <div class="card"><h3 class="section-title">Machine time inputs</h3><p class="section-sub">Use hours for a consistent reporting period.</p><div class="form-grid">
+     <div class="field"><label>Total available hours</label><input id="machineAvailable" type="number" min="0" value="500"></div><div class="field"><label>Actual operating hours</label><input id="machineOperating" type="number" min="0" value="410"></div>
+     <div class="field"><label>Planned maintenance hours</label><input id="machineMaintenance" type="number" min="0" value="35"></div><div class="field"><label>Unplanned downtime hours</label><input id="machineDowntime" type="number" min="0" value="25"></div>
+    </div><div class="actions"><button class="btn" onclick="calculateMachines()">Calculate utilization</button><button class="btn ghost" onclick="resetMachines()">Reset</button></div><div id="machineResult" class="result-box"><h3>Utilization assessment</h3><div class="muted-note">Run the calculation to view machine performance.</div></div></div>
+    <div class="card"><h3 class="section-title">Utilization formula</h3><div style="background:#f5f8ff;padding:18px;border-radius:10px;text-align:center;margin:15px 0"><div style="font-size:11px;color:#64728a;margin-bottom:9px">Machine Utilization</div><div style="font-size:16px;font-weight:800;color:#285fc8">Operating Time ÷ Available Time × 100</div></div><div class="metric-line"><span>Operating time</span><b id="mOperatingLabel">410 h</b></div><div class="metric-line"><span>Non-operating time (calculated)</span><b id="mIdleLabel">90 h</b></div><div class="metric-line"><span>Utilization</span><b id="mUtilLabel">82%</b></div><div class="progress"><span id="mProgress" style="width:82%"></span></div><div class="callout">For this demonstration, the denominator is total available scheduled time. If maintenance is excluded from scheduled production time in your organization, adjust the denominator to match that policy.</div></div>
+   </div>
+  </section>
+
+  <section class="page" id="efficiency">
+   <div class="page-head"><div><div class="eyebrow">OUTPUT PERFORMANCE</div><h1>Production Efficiency</h1><p>Compare actual output with planned output and quantify the production gap.</p></div></div>
+   <div class="grid panel-grid">
+    <div class="card"><h3 class="section-title">Production performance inputs</h3><p class="section-sub">Enter output quantities for the same time period.</p><div class="form-grid">
+     <div class="field"><label>Planned production (units)</label><input id="effPlanned" type="number" min="0" value="1200"></div><div class="field"><label>Actual production (units)</label><input id="effActual" type="number" min="0" value="1128"></div>
+     <div class="field"><label>Target efficiency (%)</label><input id="effTarget" type="number" min="0" max="1000" value="95"></div>
+    </div><div class="actions"><button class="btn" onclick="calculateEfficiency()">Calculate efficiency</button><button class="btn ghost" onclick="resetEfficiency()">Reset</button></div><div id="efficiencyResult" class="result-box"><h3>Efficiency assessment</h3><div class="muted-note">Run the calculation to assess output performance.</div></div></div>
+    <div class="card"><h3 class="section-title">Performance interpretation</h3><p class="section-sub">Efficiency is a simple output-to-plan indicator.</p><div class="metric-line"><span>Target efficiency</span><b id="effTargetLabel">95%</b></div><div class="metric-line"><span>Current efficiency</span><b id="effCurrentLabel">94%</b></div><div class="progress"><span id="effProgress" style="width:94%"></span></div><div class="callout">Production efficiency = (Actual Production ÷ Planned Production) × 100. This indicator does not by itself measure product quality, defect rates, or overall equipment effectiveness (OEE).</div></div>
+   </div>
+  </section>
+
+  <section class="page" id="simulator">
+   <div class="page-head"><div><div class="eyebrow">OPERATIONS RESEARCH LAB</div><h1>Linear Programming Simulator</h1><p>Find the best product mix for a two-product manufacturing problem under limited resources.</p></div><div class="date-label">MAXIMIZATION MODEL</div></div>
+   <div class="grid panel-grid">
+    <div class="card"><h3 class="section-title">Define your optimization model</h3><p class="section-sub">All variables represent non-negative product quantities.</p>
+     <div class="form-grid"><div class="field"><label>Profit per Product A</label><input id="profitA" type="number" value="40" step=".1"></div><div class="field"><label>Profit per Product B</label><input id="profitB" type="number" value="30" step=".1"></div></div>
+     <div class="lp-constraints"><b style="font-size:11px">Resource constraints</b><div class="constraint"><span>Resource 1 · A coefficient</span><input id="r1a" type="number" min="0" step=".1" value="2"><input id="r1b" type="number" min="0" step=".1" value="1"></div><div class="constraint"><span>Resource 1 · B coefficient</span><span>Resource 1 capacity</span><input id="r1cap" type="number" min="0" value="100"></div><div class="constraint"><span>Resource 2 · A coefficient</span><input id="r2a" type="number" min="0" step=".1" value="1"><input id="r2b" type="number" min="0" step=".1" value="2"></div><div class="constraint"><span>Resource 2 · B coefficient</span><span>Resource 2 capacity</span><input id="r2cap" type="number" min="0" value="80"></div></div>
+     <div class="actions"><button class="btn" onclick="runLP()">Run optimization</button><button class="btn ghost" onclick="resetLP()">Reset model</button></div>
+     <div id="lpResult" class="result-box"><h3>Optimization result</h3><div class="muted-note">Run the solver to find the optimal product mix.</div></div>
+    </div>
+    <div class="card"><h3 class="section-title">Feasible region & optimal solution</h3><p class="section-sub">Graph of the two-resource model · axes show product quantities</p><div class="chart-wrap" style="height:280px"><canvas id="lpChart"></canvas></div><div class="legend"><span><i class="dot" style="background:#2864dc"></i>Resource 1 boundary</span><span><i class="dot" style="background:#17a078"></i>Resource 2 boundary</span><span><i class="dot" style="background:#d08a22"></i>Optimal point</span></div><div class="callout">The solver evaluates feasible corner points of the continuous two-variable linear program. If your factory requires whole-number production quantities, an integer programming model may be more appropriate.</div></div>
+   </div>
+   <div class="card" style="margin-top:16px"><h3 class="section-title">Mathematical model</h3><p class="section-sub">Objective and constraints update from the values you enter.</p><div id="modelText" style="font-family:Georgia,serif;font-size:14px;line-height:2;color:#2b3a55">Maximize Z = 40A + 30B<br>Subject to: 2A + B ≤ 100<br>A + 2B ≤ 80<br>A, B ≥ 0</div></div>
+  </section>
+
+  <section class="page" id="reports">
+   <div class="page-head"><div><div class="eyebrow">PERFORMANCE INTELLIGENCE</div><h1>Analytics & Reports</h1><p>Review the current demonstration indicators and export a report for further analysis.</p></div></div>
+   <div class="grid kpis"><div class="card"><div class="kpi-top">Production Plan <span class="kpi-icon">▦</span></div><div class="kpi-value" id="reportProduction">1,200</div><div class="kpi-foot">Illustrative units</div></div><div class="card"><div class="kpi-top">Total Cost <span class="kpi-icon">◇</span></div><div class="kpi-value" id="reportCost">$18,450</div><div class="kpi-foot">Illustrative cost units</div></div><div class="card"><div class="kpi-top">Machine Use <span class="kpi-icon">◷</span></div><div class="kpi-value" id="reportMachine">82%</div><div class="kpi-foot">Operating / available</div></div><div class="card"><div class="kpi-top">Output Efficiency <span class="kpi-icon">↗</span></div><div class="kpi-value" id="reportEfficiency">94%</div><div class="kpi-foot">Actual / planned</div></div></div>
+   <div class="card"><h3 class="section-title">Report summary</h3><p class="section-sub">Summary of the default demonstration scenario and any calculations performed.</p><div class="table-wrap"><table><thead><tr><th>Indicator</th><th>Value</th><th>Interpretation</th></tr></thead><tbody id="reportTable"><tr><td>Planned production</td><td>1,200 units</td><td>Sample scenario</td></tr><tr><td>Manufacturing cost</td><td>18,450</td><td>Sample cost units</td></tr><tr><td>Machine utilization</td><td>82%</td><td>Operating / available</td></tr><tr><td>Production efficiency</td><td>94%</td><td>Actual / planned</td></tr></tbody></table></div><div class="actions"><button class="btn" onclick="exportCSV()">Export report CSV</button><button class="btn secondary" onclick="window.print()">Print report</button><button class="btn ghost" onclick="resetAll()">Reset all demo inputs</button></div></div>
+  </section>
+
+  <section class="page" id="about">
+   <div class="page-head"><div><div class="eyebrow">SYSTEM OVERVIEW</div><h1>About Smart Manufacturing Optimization</h1><p>A browser-based educational decision-support artifact demonstrating industrial optimization concepts.</p></div></div>
+   <div class="grid two-col">
+    <div class="card"><h3 class="section-title">What is manufacturing optimization?</h3><p class="muted-note">Manufacturing optimization is the systematic use of data, mathematical models, and operational decisions to improve how a factory uses resources. Typical goals include reducing cost, improving throughput, balancing workloads, and meeting demand while respecting operational constraints.</p><h3 class="section-title" style="margin-top:22px">Why is it important?</h3><p class="muted-note">Factories operate with limited materials, labor, machine time, budgets, and delivery windows. Optimization helps decision-makers compare alternatives and select plans that best meet defined objectives without violating constraints.</p><h3 class="section-title" style="margin-top:22px">Where is it used?</h3><p class="muted-note">Automotive assembly, food processing, textiles, pharmaceuticals, electronics, packaging, metal fabrication, and many other production environments.</p></div>
+    <div class="card"><h3 class="section-title">How does this artifact work?</h3><div class="activity"><div class="activity-row"><div class="activity-icon">1</div><div><b>Provide operational inputs</b><small>Enter production quantities, resource availability, and cost assumptions.</small></div></div><div class="activity-row"><div class="activity-icon">2</div><div><b>Apply mathematical relationships</b><small>Use ratios, capacity constraints, cost totals, and linear programming.</small></div></div><div class="activity-row"><div class="activity-icon">3</div><div><b>Evaluate the result</b><small>Review feasibility, utilization, efficiency, and the best product mix.</small></div></div><div class="activity-row"><div class="activity-icon">4</div><div><b>Support a decision</b><small>Compare scenarios and export a summary for review.</small></div></div></div></div>
+   </div>
+   <div class="card" style="margin-top:16px"><h3 class="section-title">Key optimization concepts</h3><div class="grid three-col"><div><b style="font-size:11px">Linear Programming</b><p class="muted-note">A mathematical method for optimizing a linear objective subject to linear constraints.</p></div><div><b style="font-size:11px">Objective Function</b><p class="muted-note">A measurable expression to maximize, such as profit, or minimize, such as cost.</p></div><div><b style="font-size:11px">Constraints</b><p class="muted-note">Limits on resources, capacity, demand, or operational requirements.</p></div></div></div>
+   <div class="callout">Academic demonstration notice: this artifact uses illustrative inputs and simplified models. It is not connected to factory equipment, live production systems, or validated plant data. Real deployment requires site-specific data, engineering review, safety controls, and model validation.</div>
+  </section>
+  <div class="footer-note">MANUFACTUREIQ · SMART MANUFACTURING OPTIMIZATION SYSTEM · EDUCATIONAL DIGITAL ARTIFACT</div>
+ </div>
+</main>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>Number(n).toLocaleString(undefined,{maximumFractionDigits:d});
+const num=id=>Number($(id).value);
+const safeNum=id=>{const v=num(id);return Number.isFinite(v)?v:NaN};
+function setPage(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const active=document.querySelector('.nav button.active');$('crumb').textContent=active?active.textContent.trim():'Overview Dashboard';$('sidebar').classList.remove('open');if(page==='simulator')setTimeout(drawLP,30);if(page==='cost')setTimeout(drawCostChart,30)}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>setPage(b.dataset.page)));
+$('mobileMenu').addEventListener('click',()=>$('sidebar').classList.toggle('open'));
+function errBox(id,msg){$(id).innerHTML='<h3>Check your inputs</h3><span class="status bad">Needs attention</span><p class="muted-note">'+msg+'</p>'}
+function result(id,title,items,tag='Calculated'){ $(id).innerHTML='<h3>'+title+' <span class="status good" style="float:right">'+tag+'</span></h3><div class="result-grid">'+items.map(x=>'<div class="result-item"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join('')+'</div>'}
+function calculateProduction(){
+ const a=safeNum('prodA'),b=safeNum('prodB'),am=safeNum('availMachine'),ma=safeNum('machineA'),mb=safeNum('machineB'),al=safeNum('availLabor'),la=safeNum('laborA'),lb=safeNum('laborB'),cap=safeNum('maxCapacity');
+ const vals=[a,b,am,ma,mb,al,la,lb,cap];if(vals.some(v=>!Number.isFinite(v)||v<0)){errBox('productionResult','All inputs must be valid non-negative numbers.');return}
+ const machine=a*ma+b*mb,labor=a*la+b*lb,total=a+b,checks=[['Machine hours',machine,am],['Labor hours',labor,al],['Production capacity',total,cap]],viol=checks.filter(x=>x[1]>x[2]+1e-9);
+ result('productionResult','Plan assessment',[['Total units',fmt(total,0)],['Machine hours',fmt(machine)],['Labor hours',fmt(labor)],['Remaining machine',fmt(am-machine)],['Remaining labor',fmt(al-labor)],['Capacity remaining',fmt(cap-total)]],viol.length?'Infeasible':'Feasible');
+ if(viol.length)$('productionResult').innerHTML+='<p class="muted-note" style="color:#b83c45">Exceeded: '+viol.map(x=>x[0]+' ('+fmt(x[1])+' / '+fmt(x[2])+')').join('; ')+'. Reduce quantities or increase capacity.</p>';
+ else $('productionResult').innerHTML+='<p class="muted-note">The entered plan satisfies all modeled constraints.</p>';
+}
+function resetProduction(){[['prodA',40],['prodB',20],['availMachine',100],['machineA',2],['machineB',1],['availLabor',80],['laborA',1],['laborB',2],['maxCapacity',100]].forEach(x=>$(x[0]).value=x[1]);calculateProduction()}
+function costData(){return [['Raw materials',safeNum('cMaterial')],['Labor',safeNum('cLabor')],['Machine',safeNum('cMachine')],['Maintenance',safeNum('cMaintenance')],['Overhead',safeNum('cOverhead')]]}
+function calculateCost(){const arr=costData(),q=safeNum('cQuantity');if(arr.some(x=>!Number.isFinite(x[1])||x[1]<0)||!Number.isFinite(q)||q<=0){errBox('costResult','Costs must be non-negative and production quantity must be greater than zero.');return}const total=arr.reduce((s,x)=>s+x[1],0);result('costResult','Manufacturing cost summary',[['Total cost',fmt(total)],['Cost per unit',fmt(total/q)],['Production units',fmt(q,0)],['Largest cost',arr.slice().sort((a,b)=>b[1]-a[1])[0][0]],['Cost categories',arr.length]]);drawCostChart();$('costBars').innerHTML=arr.map(x=>'<div class="bar-row"><span>'+x[0]+'</span><div class="bar"><span style="width:'+(total?x[1]/total*100:0)+'%"></span></div><b>'+fmt(total?x[1]/total*100:0,1)+'%</b></div>').join('')}
+function resetCost(){[['cMaterial',8200],['cLabor',4200],['cMachine',2600],['cMaintenance',950],['cOverhead',2500],['cQuantity',1200]].forEach(x=>$(x[0]).value=x[1]);calculateCost()}
+function calculateMaterials(){const av=safeNum('matAvailable'),a=safeNum('matA'),b=safeNum('matB'),qa=safeNum('matQtyA'),qb=safeNum('matQtyB'),w=safeNum('matWaste');if([av,a,b,qa,qb,w].some(v=>!Number.isFinite(v)||v<0)||w>100){errBox('materialResult','Use non-negative numbers. Waste allowance must be between 0 and 100%.');return}const base=a*qa+b*qb,need=base*(1+w/100),remain=av-need,util=av?need/av*100:need===0?0:Infinity;result('materialResult','Material requirement',[['Base material',fmt(base)+' kg'],['With waste',fmt(need)+' kg'],['Available',fmt(av)+' kg'],['Remaining',fmt(remain)+' kg'],['Utilization',fmt(util)+'%']],remain>=-1e-9?'Within stock':'Shortage');$('materialResult').innerHTML+='<p class="muted-note">'+(remain>=-1e-9?'Material availability is sufficient for this plan.':'Shortfall: '+fmt(-remain)+' kg. Reduce production, source more material, or review the waste allowance.')+'</p>';$('materialVisual').innerHTML='<div class="metric-line"><span>Material required incl. waste</span><b>'+fmt(need)+' kg</b></div><div class="progress"><span style="width:'+Math.max(0,Math.min(100,util))+'%"></span></div><div class="metric-line"><span>Available stock</span><b>'+fmt(av)+' kg</b></div><div class="metric-line"><span>Product A share of base material</span><b>'+fmt(base?a*qa/base*100:0,1)+'%</b></div><div class="metric-line"><span>Product B share of base material</span><b>'+fmt(base?b*qb/base*100:0,1)+'%</b></div>'}
+function resetMaterials(){[['matAvailable',1000],['matA',2],['matB',1],['matQtyA',200],['matQtyB',300],['matWaste',3]].forEach(x=>$(x[0]).value=x[1]);calculateMaterials()}
+function calculateMachines(){const av=safeNum('machineAvailable'),op=safeNum('machineOperating'),pm=safeNum('machineMaintenance'),down=safeNum('machineDowntime');if([av,op,pm,down].some(v=>!Number.isFinite(v)||v<0)||op>av||pm+down>av){errBox('machineResult','Enter non-negative hours. Operating hours and recorded downtime categories must fit within available hours.');return}const util=av?op/av*100:0;result('machineResult','Machine utilization',[['Utilization',fmt(util)+'%'],['Operating hours',fmt(op)+' h'],['Available hours',fmt(av)+' h'],['Non-operating hours',fmt(av-op)+' h'],['Downtime recorded',fmt(pm+down)+' h']]);$('mOperatingLabel').textContent=fmt(op)+' h';$('mIdleLabel').textContent=fmt(av-op)+' h';$('mUtilLabel').textContent=fmt(util)+'%';$('mProgress').style.width=Math.min(100,util)+'%'}
+function resetMachines(){[['machineAvailable',500],['machineOperating',410],['machineMaintenance',35],['machineDowntime',25]].forEach(x=>$(x[0]).value=x[1]);calculateMachines()}
+function calculateEfficiency(){const p=safeNum('effPlanned'),a=safeNum('effActual'),t=safeNum('effTarget');if(!Number.isFinite(p)||!Number.isFinite(a)||!Number.isFinite(t)||p<=0||a<0||t<0||t>1000){errBox('efficiencyResult','Planned production must be greater than zero; actual output and target must be non-negative.');return}const e=a/p*100,gap=p-a;result('efficiencyResult','Production performance',[['Efficiency',fmt(e)+'%'],['Production gap',fmt(gap)+' units'],['Planned output',fmt(p,0)],['Actual output',fmt(a,0)],['Target',fmt(t)+'%']],e>=t?'Target achieved':'Below target');$('effTargetLabel').textContent=fmt(t)+'%';$('effCurrentLabel').textContent=fmt(e)+'%';$('effProgress').style.width=Math.min(100,e)+'%'}
+function resetEfficiency(){[['effPlanned',1200],['effActual',1128],['effTarget',95]].forEach(x=>$(x[0]).value=x[1]);calculateEfficiency()}
+function solveLP(c1,c2,a1,b1,cap1,a2,b2,cap2){
+ const vals=[c1,c2,a1,b1,cap1,a2,b2,cap2];if(vals.some(v=>!Number.isFinite(v))||[a1,b1,cap1,a2,b2,cap2].some(v=>v<0))return {error:'Enter valid coefficients and non-negative resource capacities.'};
+ const lines=[{a:a1,b:b1,c:cap1},{a:a2,b:b2,c:cap2},{a:1,b:0,c:0},{a:0,b:1,c:0}];let pts=[[0,0]];
+ for(let i=0;i<lines.length;i++)for(let j=i+1;j<lines.length;j++){const l=lines[i],m=lines[j],det=l.a*m.b-m.a*l.b;if(Math.abs(det)<1e-10)continue;const x=(l.c*m.b-m.c*l.b)/det,y=(l.a*m.c-m.a*l.c)/det;if(Number.isFinite(x)&&Number.isFinite(y))pts.push([x,y])}
+ const feasible=pts.filter(([x,y])=>x>=-1e-8&&y>=-1e-8&&a1*x+b1*y<=cap1+1e-7&&a2*x+b2*y<=cap2+1e-7).map(([x,y])=>[Math.max(0,x),Math.max(0,y)]);
+ if(!feasible.length)return {error:'No feasible solution was found. Check whether the constraints permit any non-negative production.'};
+ feasible.sort((p,q)=>(c1*q[0]+c2*q[1])-(c1*p[0]+c2*p[1]));const best=feasible[0],z=c1*best[0]+c2*best[1];return {x:best[0],y:best[1],z,feasible,slack1:cap1-a1*best[0]-b1*best[1],slack2:cap2-a2*best[0]-b2*best[1]};
+}
+let lastLP=null;
+function runLP(){const v=['profitA','profitB','r1a','r1b','r1cap','r2a','r2b','r2cap'].map(safeNum);if(v.some(x=>!Number.isFinite(x))){errBox('lpResult','All model inputs must be valid numbers.');return}const [c1,c2,a1,b1,cap1,a2,b2,cap2]=v;lastLP=solveLP(...v);if(lastLP.error){errBox('lpResult',lastLP.error);return}result('lpResult','Optimal product mix',[['Product A',fmt(lastLP.x)],['Product B',fmt(lastLP.y)],['Maximum objective',fmt(lastLP.z)],['Resource 1 slack',fmt(lastLP.slack1)],['Resource 2 slack',fmt(lastLP.slack2)],['Feasible corners',lastLP.feasible.length]]);$('lpResult').innerHTML+='<p class="muted-note">Binding constraints: '+[Math.abs(lastLP.slack1)<1e-6?'Resource 1':'',Math.abs(lastLP.slack2)<1e-6?'Resource 2':''].filter(Boolean).join(' and ') .replace(/^$/,'None')+'. Quantities are continuous LP values and may be fractional.</p>';$('modelText').innerHTML='Maximize Z = '+fmt(c1)+'A + '+fmt(c2)+'B<br>Subject to: '+fmt(a1)+'A + '+fmt(b1)+'B ≤ '+fmt(cap1)+'<br>'+fmt(a2)+'A + '+fmt(b2)+'B ≤ '+fmt(cap2)+'<br>A, B ≥ 0';drawLP()}
+function resetLP(){[['profitA',40],['profitB',30],['r1a',2],['r1b',1],['r1cap',100],['r2a',1],['r2b',2],['r2cap',80]].forEach(x=>$(x[0]).value=x[1]);runLP()}
+function canvasSetup(id){const c=$(id);if(!c)return null;const r=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1;c.width=Math.max(1,r.width*dpr);c.height=Math.max(1,r.height*dpr);const ctx=c.getContext('2d');ctx.scale(dpr,dpr);return {ctx,w:r.width,h:r.height}}
+function drawLineChart(id,series,labels){const o=canvasSetup(id);if(!o)return;const {ctx,w,h}=o,p={l:34,r:12,t:12,b:28},cw=w-p.l-p.r,ch=h-p.t-p.b,max=Math.max(...series.flatMap(s=>s.data))*1.15;ctx.font='10px Arial';ctx.strokeStyle='#e9edf4';ctx.fillStyle='#7c8799';for(let i=0;i<=4;i++){let y=p.t+ch*i/4;ctx.beginPath();ctx.moveTo(p.l,y);ctx.lineTo(w-p.r,y);ctx.stroke();ctx.fillText(fmt(max*(1-i/4),0),2,y+3)}labels.forEach((l,i)=>ctx.fillText(l,p.l+(cw/(labels.length-1))*i-8,h-7));series.forEach(s=>{ctx.strokeStyle=s.color;ctx.lineWidth=2.5;ctx.beginPath();s.data.forEach((v,i)=>{let x=p.l+cw*i/(s.data.length-1),y=p.t+ch*(1-v/max);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();s.data.forEach((v,i)=>{let x=p.l+cw*i/(s.data.length-1),y=p.t+ch*(1-v/max);ctx.fillStyle=s.color;ctx.beginPath();ctx.arc(x,y,3,0,Math.PI*2);ctx.fill()})})}
+function drawDonut(id,values,colors){const o=canvasSetup(id);if(!o)return;const {ctx,w,h}=o,sum=values.reduce((a,b)=>a+b,0)||1,cx=w/2,cy=h/2,r=Math.min(w,h)*.34,ri=r*.62;let start=-Math.PI/2;values.forEach((v,i)=>{let end=start+v/sum*Math.PI*2;ctx.beginPath();ctx.arc(cx,cy,r,start,end);ctx.arc(cx,cy,ri,end,start,true);ctx.closePath();ctx.fillStyle=colors[i];ctx.fill();start=end});ctx.textAlign='center';ctx.fillStyle='#1b2941';ctx.font='bold 19px Arial';ctx.fillText(fmt(sum,0),cx,cy+2);ctx.fillStyle='#7b8799';ctx.font='10px Arial';ctx.fillText('TOTAL COST',cx,cy+17)}
+function drawCostChart(){drawDonut('costBreakdown',costData().map(x=>Math.max(0,x[1])),['#2864dc','#6f95e8','#a9bce8','#d5def1','#91a6c9'])}
+function drawLP(){const o=canvasSetup('lpChart');if(!o)return;const {ctx,w,h}=o,p={l:38,r:14,t:12,b:28},cw=w-p.l-p.r,ch=h-p.t-p.b;const a1=num('r1a'),b1=num('r1b'),cap1=num('r1cap'),a2=num('r2a'),b2=num('r2b'),cap2=num('r2cap');let maxX=Math.max(10,(a1?cap1/a1:0),(a2?cap2/a2:0)),maxY=Math.max(10,(b1?cap1/b1:0),(b2?cap2/b2:0));maxX*=1.12;maxY*=1.12;const X=x=>p.l+x/maxX*cw,Y=y=>p.t+ch-y/maxY*ch;ctx.font='9px Arial';ctx.strokeStyle='#e8edf4';ctx.fillStyle='#7c8799';for(let i=0;i<=5;i++){let x=p.l+cw*i/5,y=p.t+ch*i/5;ctx.beginPath();ctx.moveTo(x,p.t);ctx.lineTo(x,p.t+ch);ctx.stroke();ctx.beginPath();ctx.moveTo(p.l,y);ctx.lineTo(p.l+cw,y);ctx.stroke();ctx.fillText(fmt(maxX*i/5,0),x-6,h-8);ctx.fillText(fmt(maxY*(1-i/5),0),2,y+3)}function line(a,b,c,color){if(a===0&&b===0)return;let pts=[];if(a)pts.push([c/a,0]);if(b)pts.push([0,c/b]);if(a&&b){let yy=(c-a*maxX)/b,xx=(c-b*maxY)/a;if(yy>=0&&yy<=maxY)pts.push([maxX,yy]);if(xx>=0&&xx<=maxX)pts.push([xx,maxY])}pts=pts.filter(q=>q[0]>=0&&q[1]>=0&&q[0]<=maxX&&q[1]<=maxY);if(pts.length<2)return;ctx.strokeStyle=color;ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(X(pts[0][0]),Y(pts[0][1]));ctx.lineTo(X(pts[1][0]),Y(pts[1][1]));ctx.stroke()}line(a1,b1,cap1,'#2864dc');line(a2,b2,cap2,'#17a078');if(lastLP&&!lastLP.error){ctx.fillStyle='#d08a22';ctx.beginPath();ctx.arc(X(lastLP.x),Y(lastLP.y),5,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke()}}
+function exportCSV(){const rows=[['Smart Manufacturing Optimization System - Demo Report'],['Indicator','Value'],['Planned production','1200 units'],['Manufacturing cost','18450 demo cost units'],['Machine utilization','82%'],['Production efficiency','94%']];if(lastLP&&!lastLP.error)rows.push(['Optimal Product A',lastLP.x],['Optimal Product B',lastLP.y],['Optimal objective value',lastLP.z]);const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='manufacturing-optimization-report.csv';a.click();URL.revokeObjectURL(url)}
+function resetAll(){resetProduction();resetCost();resetMaterials();resetMachines();resetEfficiency();resetLP()}
+function drawOverview(){drawLineChart('productionChart',[{data:[760,820,790,930,890,1020,1128],color:'#2864dc'},{data:[800,850,900,950,1000,1100,1200],color:'#a9c2f5'}],['Mon','Tue','Wed','Thu','Fri','Sat','Sun']);drawDonut('costChart',[8200,4200,2600,3450],['#2864dc','#6f95e8','#a9bce8','#d5def1'])}
+window.addEventListener('resize',()=>{drawOverview();if($('cost').classList.contains('active'))drawCostChart();if($('simulator').classList.contains('active'))drawLP()});
+window.addEventListener('load',()=>{drawOverview();calculateProduction();calculateCost();calculateMaterials();calculateMachines();calculateEfficiency();runLP()});
+</script>
+</body>
+</html>
