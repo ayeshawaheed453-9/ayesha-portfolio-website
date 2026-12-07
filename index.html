@@ -44,6 +44,7 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .goal h2{color:#fff}.goal h2::after{background:rgba(255,255,255,.2)}
 .goal p{font:500 clamp(1.35rem,2.8vw,1.9rem)/1.4 Fraunces,serif;position:relative;max-width:36rem}
 .g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem}
+.project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1.2rem;align-items:stretch}.project-card{display:flex;flex-direction:column;align-items:flex-start;min-height:285px}.project-card p{color:var(--mute);margin-bottom:1.3rem}.project-card .btn{margin-top:auto}.project-type{display:inline-block;color:var(--acc);font-size:.82rem;font-weight:700;letter-spacing:.035em;text-transform:uppercase;margin-bottom:.85rem}
 .card h3{font-size:1.35rem;margin-bottom:1rem}
 ul.chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.55rem}
 .chips li{display:inline-flex;align-items:center;gap:.4rem;padding:.45rem 1rem;border-radius:999px;background:var(--acc2);font-size:.93rem;font-weight:500;transition:.2s}
@@ -166,12 +167,38 @@ h2::after{background:linear-gradient(90deg,var(--acc),var(--line) 40%,transparen
 <p data-e>I focus on building reliable, user-friendly, and data-driven solutions that address real-world challenges. I value clear analysis, continuous improvement, and practical results.</p></div></section>
 
 <section id="projects" class="rv">
-<h2>Featured Project</h2>
-<div class="card">
+<h2>Featured Projects</h2>
+<div class="project-grid">
+<article class="card project-card">
+<span class="project-type">n8n · Workflow Automation</span>
+<h3>Form Submission Email Automation</h3>
+<p>An automated email workflow that processes form submissions and supports a streamlined email response process.</p>
+<a class="btn p" href="https://ayesha-87k.app.n8n.cloud/form/form-submission-email" target="_blank" rel="noopener noreferrer">Open Project ↗</a>
+</article>
+<article class="card project-card">
+<span class="project-type">Generative AI · RAG</span>
+<h3>StudyMate – RAG-Based AI</h3>
+<p>An AI-powered study assistant built around retrieval-augmented generation to support question answering with relevant knowledge sources.</p>
+<a class="btn p" href="https://studymate-rag-based.vercel.app/" target="_blank" rel="noopener noreferrer">Open Project ↗</a>
+</article>
+<article class="card project-card">
+<span class="project-type">Zapier · AI Automation</span>
+<h3>Microsoft Copilot Automation</h3>
+<p>An AI automation project connecting a Microsoft Copilot experience with an application workflow through Zapier.</p>
+<a class="btn p" href="https://microsoft-copilot-b4c4dc.zapier.app/" target="_blank" rel="noopener noreferrer">Open Project ↗</a>
+</article>
+<article class="card project-card">
+<span class="project-type">Python · Streamlit</span>
+<h3>Secure Document Sharing</h3>
+<p>A web application for securely sharing documents through a dedicated Streamlit interface.</p>
+<a class="btn p" href="https://secure-documents-sharing-ysrnrumg3medr29mnih9ex.streamlit.app/" target="_blank" rel="noopener noreferrer">Open Project ↗</a>
+</article>
+<article class="card project-card">
+<span class="project-type">Mathematics · Optimization</span>
 <h3>Smart Manufacturing Optimization System</h3>
 <p>A web-based optimization project designed to support smarter manufacturing decisions through data-driven analysis and optimization techniques.</p>
-<p><strong>Project:</strong> Smart Manufacturing Optimization System</p>
-<a class="btn p" href="./SMO.html" target="_blank" rel="noopener noreferrer" aria-label="Open Smart Manufacturing Optimization System project">Open Project ↗</a>
+<a class="btn p" href="./SMO.html" target="_blank" rel="noopener noreferrer" aria-label="Open Smart Manufacturing Optimization System project">Artifact ↗</a>
+</article>
 </div>
 </section>
 
