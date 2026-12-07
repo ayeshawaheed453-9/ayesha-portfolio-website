@@ -198,6 +198,54 @@ html{scroll-behavior:auto}
 *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
 
+
+/* Aurora violet theme refresh */
+:root{
+ --bg:#f7f5ff;--surf:#ffffff;--ink:#21183d;--mute:#716987;
+ --acc:#7655e8;--acc2:#eee9ff;--line:#e5def8;--side:#21183d;
+ --gold:#d69a35;--grid:rgba(91,65,170,.055);
+ --sh:0 18px 48px rgba(54,35,112,.10);
+ --b1:rgba(118,85,232,.20);--b2:rgba(214,154,53,.16);--b3:rgba(118,85,232,.10);
+ color-scheme:light;
+}
+:root[data-theme="dark"]{
+ --bg:#100d1d;--surf:#1b1630;--ink:#f4f0ff;--mute:#b6accd;
+ --acc:#b19aff;--acc2:#30264d;--line:#393052;--side:#090714;
+ --gold:#f0c36f;--grid:rgba(177,154,255,.07);
+ --sh:0 18px 48px rgba(0,0,0,.30);
+ --b1:rgba(177,154,255,.20);--b2:rgba(240,195,111,.12);--b3:rgba(177,154,255,.10);
+ color-scheme:dark;
+}
+@media(prefers-color-scheme:dark){
+ :root:not([data-theme="light"]):not([data-theme="dark"]){
+ --bg:#100d1d;--surf:#1b1630;--ink:#f4f0ff;--mute:#b6accd;
+ --acc:#b19aff;--acc2:#30264d;--line:#393052;--side:#090714;
+ --gold:#f0c36f;--grid:rgba(177,154,255,.07);
+ --sh:0 18px 48px rgba(0,0,0,.30);
+ --b1:rgba(177,154,255,.20);--b2:rgba(240,195,111,.12);--b3:rgba(177,154,255,.10);
+ color-scheme:dark;
+ }
+}
+body{background:var(--bg);color:var(--ink)}
+main{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px)}
+.role,h2 .accent,.eq,.edu .m{color:var(--acc)}
+.card{background:var(--surf);border-color:var(--line);box-shadow:var(--sh)}
+.goal{background:linear-gradient(135deg,#21183d 0%,#39266c 58%,#5940a0 100%)}
+.goal::after{color:#c4b4ff}
+.btn.p{background:linear-gradient(120deg,#7655e8,#9878f4);border-color:transparent;color:#fff;box-shadow:0 9px 22px rgba(118,85,232,.22)}
+.btn.p:hover{background:linear-gradient(120deg,#6341d5,#8462e9);border-color:transparent}
+.btn.s{border-color:var(--line);background:var(--surf);color:var(--ink)}
+.btn.s:hover{border-color:var(--acc);color:var(--acc);background:var(--acc2)}
+.ib:hover,.edit #ed{background:#b19aff;border-color:#b19aff;color:#21183d}
+a:hover{color:var(--acc)}
+nav a{transition:color .2s ease,background .2s ease}
+::selection{background:rgba(118,85,232,.22);color:var(--ink)}
+@media(prefers-reduced-motion:no-preference){
+ .card,.btn,.ib{transition:transform .25s ease,box-shadow .25s ease,background .25s ease,color .25s ease,border-color .25s ease}
+ .card:hover{box-shadow:0 22px 55px rgba(75,52,145,.16)}
+}
+@media(max-width:700px){#home{gap:1.6rem}}
+
 </style>
 </head>
 <body>
